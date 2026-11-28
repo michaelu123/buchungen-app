@@ -30,3 +30,4 @@ sk-alt
 tests/KI.txt
 *.tmp
 tests/.pest
+tests/Browser/Screenshots

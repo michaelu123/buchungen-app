@@ -628,15 +628,15 @@ EOF;
                     <InstdAmt Ccy="EUR">0.01</InstdAmt>
                 </Amt>
                 <Cdtr>
-                    <Nm>Andrea Halbig</Nm>
+                    <Nm>Vorname Nachname</Nm>
                 </Cdtr>
                 <CdtrAcct>
                     <Id>
-                        <IBAN>DE11701694640000408697</IBAN>
+                        <IBAN>DE12341234123412341234</IBAN>
                     </Id>
                 </CdtrAcct>
                 <RmtInf>
-                    <Ustrd>Übungsleiterpauschale</Ustrd>
+                    <Ustrd>Zweck</Ustrd>
                 </RmtInf>
             </CdtTrfTxInf>
         </PmtInf>

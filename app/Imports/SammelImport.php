@@ -153,15 +153,12 @@ class SammelImport implements OnEachRow, SkipsEmptyRows, WithHeadingRow, WithMul
       "datum" => now()->format('Y-m-d'),
       "betrag" => $betrag,
       "zweck" => $this->restrict($rowData["zweck"]),
-      "iban" => $rowData['iban_kontonummer'],
+      "iban" => strtoupper(str_replace(' ', '', $rowData['iban_kontonummer'])),
       "kontoinhaber" => $this->restrict($rowData['name_des_kontoinhabers']),
     ];
     $this->sum += $betrag;
     $this->cnt++;
   }
-
-
-
 
   public function getList(): array
   {

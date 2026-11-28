@@ -150,6 +150,8 @@ test('admin creates a course, guest books it, and admin verifies reduced places'
     $this->assertGuest();
 
     $guestPage = visit('/rfsabuchung')
+        ->assertNoJavascriptErrors()
+        ->assertNoAccessibilityIssues()
         ->assertSee('Anmeldung zu einem Kurs für Anfänger:innen')
         ->assertSee('RFSA-TEST-01: 14:00 - 17:00')
         ->assertSee('freie Plätze: 1')
@@ -167,8 +169,9 @@ test('admin creates a course, guest books it, and admin verifies reduced places'
         ->type('#form\\.iban', 'DE91100000000123456789')
         ->check('#form\\.lastschriftok')
         ->type('#form\\.mitteilung', 'Test Mitteilung')
-        ->submit();
-    $guestPage->assertSee('Bestätigung');
+        ->submit()
+        ->wait(1)
+        ->assertSee('Bestätigung');
     // visit('/admin/rfsabuchungen')->assertSee("RFSA-Buchungen");
 
     // -------------------------------------------------------------
